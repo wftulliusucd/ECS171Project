@@ -54,9 +54,8 @@ def run_rq1():
             pipeline = create_model_pipeline(model, X_train, scale_numerical=scale,
                                              include_page_values=include_page_values)
 
-            # TODO make sure random search is correct
             search = RandomizedSearchCV(estimator=pipeline, param_distributions=params, n_iter=N_ITER,
-                scoring=scoring, refit="pr_auc", cv=cv, random_state=RANDOM_STATE, verbose=1)
+                scoring=scoring, refit="pr_auc", cv=cv, random_state=RANDOM_STATE, verbose=1, n_jobs = -2)
 
             search.fit(X_train, y_train)
 

@@ -16,8 +16,8 @@ def main():
         file.write("RQ1 Results\n")
         file.write("=" * 80 + "\n")
         file.write(results.to_string(index=False))
- """
-"""     print("\nStarting RQ2: Feature Removal")
+
+    print("\nStarting RQ2: Feature Removal")
 
     removal_results = run_feature_removal_experiment()
 
@@ -33,16 +33,14 @@ print("\nStarting RQ3: Feature Rotation")
 rotation_results = run_rq3()
 
 with open("rq3_feature_rotation_results.txt", "w") as file:
-    file.write("RQ3 - Feature Rotation Results\n")
+    file.write("RQ3 Feature Rotation Results\n")
     file.write("=" * 80 + "\n\n")
 
     file.write("Individual Rotation Results\n")
     file.write("-" * 80 + "\n")
     file.write(rotation_results.to_string(index=False))
 
-    rotated = rotation_results[
-        rotation_results["Condition"] == "Rotated"
-    ]
+    rotated = rotation_results[rotation_results["Condition"] == "Rotated"]
 
     summary = rotated.groupby("Model").agg(
         Mean_PR_AUC=("Test PR-AUC", "mean"),

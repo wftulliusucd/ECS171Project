@@ -88,8 +88,8 @@ def run_noise_experiment():
 
     results_df = pd.DataFrame(results)
 
-    print("\nAdded Noise Completed:")
-    print(results_df.to_string(index=False))
+    #print("\nAdded Noise Completed:")
+    #print(results_df.to_string(index=False))
 
     return results_df
 
@@ -133,8 +133,8 @@ def get_shared_feature_ranking(X_train, y_train, X_val, y_val):
 
     combined_ranks = combined_ranks.sort_values("Average Rank",ascending=True)
 
-    print("\nShared feature ranking:")
-    print(combined_ranks.to_string())
+    #print("\nShared feature ranking:")
+    #print(combined_ranks.to_string())
 
     return combined_ranks
 
@@ -198,7 +198,7 @@ def run_feature_removal_experiment():
 
     results_df = pd.DataFrame(results)
 
-    print("\nFeature removal experiment completed:")
-    print(results_df.to_string(index=False))
+    #print("\nFeature removal experiment completed:")
+    #print(results_df.to_string(index=False))
 
     return results_df

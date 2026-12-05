@@ -77,8 +77,8 @@ def run_rq1():
 
     results_df = pd.DataFrame(results)
 
-    print("\nRQ finished running:")
-    print(results_df.to_string(index=False))
+    #print("\nRQ finished running:")
+    #print(results_df.to_string(index=False))
 
     return results_df
 

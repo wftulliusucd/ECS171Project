@@ -133,7 +133,7 @@ def create_preprocessor(X_train, rotation_matrix, scale_numerical=True, include_
     return preprocessor
 
 
-def create_model_pipeline(model, X_train, rotation_matrix, scale_numerical=True, include_page_values=True):
+def create_model_pipeline(model, X_train, rotation_matrix = None, scale_numerical=True, include_page_values=True):
 
     preprocessor = create_preprocessor(X_train, rotation_matrix, scale_numerical=scale_numerical,
                                        include_page_values=include_page_values)
@@ -179,7 +179,7 @@ class OrthogonalRotation(BaseEstimator, TransformerMixin):
 
         #print("Input feature dimensions:", X.shape)
         #print("Rotation matrix dimensions:", self.rotation_matrix_.shape)
-        
+
         if X.shape[1] != self.rotation_matrix_.shape[0]:
             raise ValueError("Rotation matrix dimensions do not match input features.")
         if self.rotation_matrix_.shape[0] != self.rotation_matrix_.shape[1]:

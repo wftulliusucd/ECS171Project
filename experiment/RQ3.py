@@ -28,7 +28,7 @@ N_ITER = 30
 N_SPLITS = 5
 
 # Number of independent random rotations
-ROTATION_SEEDS = range(1)
+ROTATION_SEEDS = range(5)
 
 
 MODELS = {
@@ -72,8 +72,8 @@ def run_rq3():
 
     n_features = len(numerical_columns)
 
-    print("RQ3 Numerical features:", numerical_columns)
-    print("RQ3 Number of numerical features:", n_features)
+    #print("RQ3 Numerical features:", numerical_columns)
+    #print("RQ3 Number of numerical features:", n_features)
 
     results = []
 
@@ -81,13 +81,9 @@ def run_rq3():
 
         print(f"\nRunning unrotated baseline: {model_name}")
 
-        # Unrotated baseline
         baseline_search = run_search(model_factory, params, X_train, y_train, rotation_matrix=None)
-
         baseline_model = baseline_search.best_estimator_
-
         baseline_metrics = evaluate_model(baseline_model, X_test, y_test)
-
         baseline_pr_auc = baseline_metrics["PR-AUC"]
 
         results.append({
@@ -102,13 +98,12 @@ def run_rq3():
             "Best Parameters": baseline_search.best_params_
         }) 
 
-        # Rotated experiments
         for seed in ROTATION_SEEDS:
 
             print(f"\nRunning {model_name} with rotation seed {seed}")
          
             Q = generate_rotation_matrix(n_features, seed)
-            print("Rotation matrix shape:", Q.shape)
+            #print("Rotation matrix shape:", Q.shape)
 
             rotated_search = run_search(model_factory, params, X_train, y_train, rotation_matrix=Q)
 
